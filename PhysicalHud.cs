@@ -6,6 +6,8 @@ using NuclearOption.PhysicalHUD;
 using TMPro;
 using UnityEngine;
 
+// UNTESTED: builds against the game, but has not been flown in game yet.
+//
 // 3D HUD counterpart of ThrottleGaugePatch in Plugin.cs (the game's PhysicalThrottleGauge).
 //  - Twin-engine + DualGauges: the gauge is cloned as a child of the original, and each copy reads its
 //    own private ControlInputs fed from one engine.

@@ -1,5 +1,8 @@
 # SplitThrottle — Nuclear Option
 
+> **Untested:** the 3D HUD gauges on this branch (`PhysicalHud.cs`) build, but have not been flown in game yet.
+> Set `Hud3D = false` to turn them off. The `no-input-framework-hud` branch is the version without them.
+
 Independent engine throttle control for HOTAS dual throttle setups.
 
 Each throttle lever controls its own engine side (left/right). Works with twin-engine jets, quad-engine aircraft, and twin-prop planes. Afterburner effects respond per-engine — one side at full AB, the other at idle.
@@ -65,7 +68,7 @@ InvertRight = false
 | DualGaugeLayout | Outer | `Mirror` or `Outer` |
 | OuterGaugeScale | 1.25 | Spreads the outer gauge so the pointers don't overlap |
 | ReadoutOffsetX / Y | 0 | Nudge the flat HUD readout (HUD pixels) |
-| Hud3D | true | Show the split throttle on the 3D HUD too |
+| Hud3D | true | Show the split throttle on the 3D HUD too (untested) |
 | OuterGaugeScale3D | 1.4 | Same as OuterGaugeScale, for the 3D HUD |
 
 The old standalone overlay is still there as `[General] ShowOverlay` (off by default).
