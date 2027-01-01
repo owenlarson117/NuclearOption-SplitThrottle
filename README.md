@@ -8,7 +8,8 @@ Each throttle lever controls its own engine side (left/right). Works with twin-e
 
 - **Automatic activation** — activates on supported aircraft, disables on helicopters/VTOL
 - **HOTAS dual throttle** — reads joystick axes directly via Rewired controller API
-- **Keyboard fallback** — bind individual engine up/down via in-game Controls menu
+- **Keyboard fallback** — bind individual engine up/down and sync as BepInEx keybinds (no extra input mod needed)
+- **HUD gauges** — drives the game's own HUD throttle gauge from the split throttle; twin-engine aircraft get two gauges (Mirror or Outer layout) with an L/R readout
 - **Per-engine afterburner** — visual flame effect matches individual throttle position
 - **Configurable** — axis indices, controller name filter, aircraft blacklist, invert options
 
@@ -28,10 +29,9 @@ Chicane (attack helo), Tarantula, Ibis — these use collective/shared throttle.
 ## Installation
 
 1. Install [BepInEx 5.x](https://github.com/BepInEx/BepInEx)
-2. Install [Extra Input Framework](https://github.com/Assassin1076/NuclearOptionInputFramework/releases)
-3. Drop `SplitThrottle.dll` into `BepInEx/plugins/`
-4. Launch game, go to **Settings > Controls** to bind keys
-5. First launch requires game restart for Rewired action registration
+2. Drop `SplitThrottle.dll` into `BepInEx/plugins/`
+3. Set keybinds in `BepInEx/config/com.noms.splitthrottle.cfg`, or in game with
+   [Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager) (F1)
 
 ## HOTAS Setup
 
@@ -46,17 +46,28 @@ InvertLeft = false
 InvertRight = false
 ```
 
-## In-Game Keybinds (Settings > Controls)
+## Keybinds (`[Keybinds]` in the config)
 
-| Action | Description |
+| Setting | Description |
 |--------|-------------|
-| SplitThrottle::LeftUp | Increase left engine |
-| SplitThrottle::LeftDown | Decrease left engine |
-| SplitThrottle::RightUp | Increase right engine |
-| SplitThrottle::RightDown | Decrease right engine |
-| SplitThrottle::Sync | Sync both to current throttle |
+| LeftUp | Hold to increase left engine |
+| LeftDown | Hold to decrease left engine |
+| RightUp | Hold to increase right engine |
+| RightDown | Hold to decrease right engine |
+| Sync | Sync both engines to the current main throttle |
+
+## HUD (`[HUD]` in the config)
+
+| Setting | Default | Description |
+|--------|---------|-------------|
+| ShowSplitReadout | true | L/R readout on the HUD throttle gauge |
+| DualGauges | true | Two gauges on twin-engine aircraft |
+| DualGaugeLayout | Outer | `Mirror` or `Outer` |
+| OuterGaugeScale | 1.25 | Spreads the outer gauge so the pointers don't overlap |
+| ReadoutOffsetX / Y | 0 | Nudge the readout (HUD pixels) |
+
+The old standalone overlay is still there as `[General] ShowOverlay` (off by default).
 
 ## Requirements
 
 - [BepInEx 5.x](https://github.com/BepInEx/BepInEx)
-- [Extra Input Framework](https://github.com/Assassin1076/NuclearOptionInputFramework)
