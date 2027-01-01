@@ -45,6 +45,8 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> cfgDualGauges;
     internal static ConfigEntry<string> cfgDualLayout;
     internal static ConfigEntry<float> cfgOuterScale;
+    internal static ConfigEntry<bool> cfgHud3D;
+    internal static ConfigEntry<float> cfgOuterScale3D;
     internal static ConfigEntry<KeyboardShortcut> keyLeftUp, keyLeftDown, keyRightUp, keyRightDown, keySync;
 
     internal static HashSet<string> disabledNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -91,6 +93,11 @@ public class Plugin : BaseUnityPlugin
         cfgOuterScale = Config.Bind("HUD", "OuterGaugeScale", 1.25f,
             new ConfigDescription("Outer layout: size of the right-engine arc relative to the normal gauge. " +
                 "Raise it if the inner gauge's pointer line overlaps the outer arc. Changes apply live.",
+                new AcceptableValueRange<float>(1.05f, 1.8f)));
+        cfgHud3D = Config.Bind("HUD", "Hud3D", true,
+            "Also show the split throttle on the game's 3D HUD. false = leave the 3D throttle gauge alone");
+        cfgOuterScale3D = Config.Bind("HUD", "OuterGaugeScale3D", 1.4f,
+            new ConfigDescription("Outer layout on the 3D HUD: size of the right-engine arc relative to the normal gauge. Changes apply live.",
                 new AcceptableValueRange<float>(1.05f, 1.8f)));
         cfgDisabledAircraft = Config.Bind("General", "DisabledAircraft", "Chicane,SAH,AttackHelo,Tarantula,Ibis",
             "Comma-separated aircraft names where split throttle is disabled (partial match, case-insensitive)");

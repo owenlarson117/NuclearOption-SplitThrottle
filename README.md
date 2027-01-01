@@ -64,7 +64,9 @@ InvertRight = false
 | DualGauges | true | Two gauges on twin-engine aircraft |
 | DualGaugeLayout | Outer | `Mirror` or `Outer` |
 | OuterGaugeScale | 1.25 | Spreads the outer gauge so the pointers don't overlap |
-| ReadoutOffsetX / Y | 0 | Nudge the readout (HUD pixels) |
+| ReadoutOffsetX / Y | 0 | Nudge the flat HUD readout (HUD pixels) |
+| Hud3D | true | Show the split throttle on the 3D HUD too |
+| OuterGaugeScale3D | 1.4 | Same as OuterGaugeScale, for the 3D HUD |
 
 The old standalone overlay is still there as `[General] ShowOverlay` (off by default).
 
